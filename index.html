@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koichi Calculus Lab · 微积分交互几何实验集</title>
+<style>
+:root {
+  --bg: radial-gradient(circle at 12% 14%, #eaf6f4 0%, #f5f1fe 52%, #fef4f8 100%);
+  --card: rgba(255,255,255,.72);
+  --bd: rgba(106,85,214,.16);
+  --ink: #242138;
+  --mut: #625d7d;
+  --acc: #0d9488;
+  --pur: #6a55d6;
+}
+html.dark {
+  --bg: radial-gradient(circle at 14% 12%, #111727 0%, #0d101c 56%, #171222 100%);
+  --card: rgba(24,28,44,.72);
+  --bd: rgba(175,168,235,.20);
+  --ink: #efeff8;
+  --mut: #a7a4c4;
+  --acc: #2dd4bf;
+  --pur: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+  font: 15px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  padding: 36px 18px 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px; margin-bottom:28px; }
+h1 { margin:0 0 6px; font-size:clamp(24px,4vw,34px); letter-spacing:.4px; }
+.lead { margin:0; color:var(--mut); max-width:640px; }
+.bar { display:flex; gap:8px; }
+.btn {
+  font:inherit; font-size:13.5px; color:var(--ink); text-decoration:none;
+  background:var(--card); border:1px solid var(--bd); border-radius:999px;
+  padding:7px 14px; cursor:pointer; backdrop-filter:blur(10px);
+}
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+.card {
+  display:flex; flex-direction:column; gap:10px; padding:22px 22px 20px;
+  border-radius:20px; background:var(--card); border:1px solid var(--bd);
+  text-decoration:none; color:inherit; backdrop-filter:blur(12px);
+  box-shadow:0 10px 28px rgba(36,33,56,.06);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover { transform:translateY(-3px); border-color:var(--acc); box-shadow:0 16px 36px rgba(13,148,136,.12); }
+.eq {
+  display:inline-block; align-self:flex-start; padding:4px 12px; border-radius:999px;
+  font-family:Georgia,"Times New Roman",serif; font-size:14px; font-weight:600;
+  color:var(--acc); background:rgba(13,148,136,.10); border:1px solid rgba(13,148,136,.22);
+}
+.card h2 { margin:2px 0 0; font-size:18px; }
+.sub { font-size:12.5px; color:var(--mut); }
+.card p { margin:0; font-size:14px; color:var(--mut); flex:1; }
+.go { font-size:13.5px; font-weight:600; color:var(--pur); }
+footer { margin-top:36px; text-align:center; font-size:13px; color:var(--mut); }
+footer a { color:var(--acc); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Koichi Calculus Lab</h1>
+      <p class="lead">自学 George F. Simmons《Calculus With Analytic Geometry》与数理探索过程中亲手打造的纯前端可交互几何动图实验集。</p>
+    </div>
+    <div class="bar">
+      <a class="btn" href="https://koichi.com.cn" target="_blank" rel="noopener">访问主站 ↗</a>
+      <button class="btn" type="button" id="tbtn">深浅切换</button>
+    </div>
+  </header>
+  <section class="grid">
+    <a class="card" href="./demos/folium-of-descartes/index.html">
+      <div class="eq">x³ + y³ = 3axy</div>
+      <h2>笛卡尔叶形线 · Folium of Descartes</h2>
+      <div class="sub">Simmons §17.1 第 16 题 · 极坐标与有理参数方程双视图交互演示</div>
+      <p>拖动转角或播放扫描，观察一条过原点的动直线如何在三个象限中先后描出叶环与两条奔向渐近线 x + y + a = 0 的无穷分支，直观呈现叶环面积 3a²/2。</p>
+      <span class="go">进入交互实验 →</span>
+    </a>
+    <a class="card" href="./demos/witch-of-agnesi/index.html">
+      <div class="eq">y = 8a³ / (x² + 4a²)</div>
+      <h2>阿涅西箕舌线 · Witch of Agnesi</h2>
+      <div class="sub">Simmons §17.1 第 14 题 · 射线截圆与切线构造交互演示</div>
+      <p>旋转自原点出发的射线，看横坐标紧跟顶部切线交点、纵坐标紧跟圆周交点，如何共同绘出优美钟形曲线，并与 4 倍生成圆面积 4πa² 对应。</p>
+      <span class="go">进入交互实验 →</span>
+    </a>
+    <a class="card" href="./demos/hyperbola-sec-tan/index.html">
+      <div class="eq">x = sec t,  y = tan t</div>
+      <h2>正割与正切画双曲线 · Hyperbola by Sec & Tan</h2>
+      <div class="sub">Simmons §17.1 第 7 题 · 单位圆切线构造等轴双曲线交互演示</div>
+      <p>拖动参数角 t 跨越 ±90° 断点，观察单位圆切线段长度（tan t）与割线长度（sec t）如何分两段跑道扫出等轴双曲线的左右两支。</p>
+      <span class="go">进入交互实验 →</span>
+    </a>
+  </section>
+  <footer>Built with Canvas 2D + KaTeX · <a href="https://koichi.com.cn" target="_blank" rel="noopener">koichi.com.cn</a></footer>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('tbtn');
+  if(localStorage.getItem('kcl-dark')==='1')document.documentElement.classList.add('dark');
+  b.addEventListener('click',function(){
+    var d=document.documentElement.classList.toggle('dark');
+    localStorage.setItem('kcl-dark',d?'1':'0');
+  });
+})();
+</script>
+</body>
+</html>

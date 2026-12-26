@@ -1,0 +1,23 @@
+# Secrets, credentials & private data (NEVER commit)
+.env
+*.env
+*.key
+*.pem
+*.pass
+*secret*
+*private*
+*token*
+cases.json
+*.db
+*.sqlite*
+
+# Logs, caches & build artifacts
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+*.bak*
+*.tmp
+*.pdf
